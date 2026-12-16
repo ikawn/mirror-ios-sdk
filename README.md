@@ -1,10 +1,12 @@
 # iKawn Mirror for iOS
 
-Evaluation kit for iPhone and iPad running iOS 16 or later. The SDK is proprietary. Use requires a written partner or enterprise agreement with iKawn. The example uses Standard at 720p. It draws from the existing iKawn Platform credit balance of the server key owner. Queueing, pricing and recording preferences follow the existing API.
+Anyone can install MirrorSDK and integrate it into personal, commercial or client apps under the [iKawn Terms of Use](https://ikawn.com/terms-and-conditions/). No separate SDK agreement, invitation or paid plan is required to install it.
+
+The sample starts in preview mode. Live try-ons use your backend’s Platform API key and existing credits. Standard API pricing, limits and recording preferences apply. The sample uses Standard at 720p.
 
 ## Start here
 
-This preview includes the compiled Swift framework, an Xcode sample and [third-party notices](Binary/THIRD_PARTY.md). See the [partner licence](LICENSE) for usage and redistribution restrictions.
+This package includes the compiled Swift framework, an Xcode sample and [third-party notices](Binary/THIRD_PARTY.md). See the [SDK licence](LICENSE) for usage and redistribution restrictions.
 
 ### Try the sample
 
@@ -18,7 +20,7 @@ The sample starts in preview mode. Connect your backend as described below to ru
 
 ### Add MirrorSDK to an existing iOS app
 
-In Xcode, choose **File > Add Package Dependencies**. Enter `https://github.com/ikawn/mirror-ios-sdk.git`, select exact version `0.1.0-evaluation.1` and link `MirrorSDK`. Use either the remote package or the local package in `Binary` in any one project.
+In Xcode, choose **File > Add Package Dependencies**. Enter `https://github.com/ikawn/mirror-ios-sdk.git`, select exact version `0.1.0` and link `MirrorSDK`. Use either the remote package or the local package in `Binary` in any one project.
 
 The device and Simulator builds target iOS 16 and later. There is no native macOS target. The live Simulator test used a simulated camera feed. Check startup time, playback continuity and recovery with your actual camera and display before any client demonstration.
 
@@ -57,4 +59,4 @@ WindowGroup {
 
 For a local installation, add `Binary` as a local Swift package and link `MirrorSDK`. Set NSCameraUsageDescription. Use MirrorClient(sessionProvider:referenceImage:) with the backend callback above and an async image callback mapping each garment UUID to catalogue JPEG bytes (up to 3,000,000 bytes). Follow the sample for the native video view and lifecycle. Switch garments on the same client. Stop on background or dismissal and retain the client until shutdown completes. If ending needs reconciliation, call stop again. Check lastReceipt after end and reconcile provisional values against Platform usage. Shopping signals are disabled on this path.
 
-The sample and framework are for evaluation. Verify the physical camera, movement, switching, backgrounding and reconnection on your target devices before rollout.
+Before rollout, test camera input, motion, garment changes, backgrounding and reconnection on your target devices.

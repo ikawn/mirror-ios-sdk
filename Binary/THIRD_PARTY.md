@@ -1,6 +1,6 @@
 # Third-party dependencies
 
-The private SDK uses Apple system frameworks and a pinned media transport. Swift Package Manager resolves the third-party packages below. Third-party components are licensed separately from iKawn's SDK.
+The SDK uses Apple system frameworks and a pinned media transport. Swift Package Manager resolves the third-party packages below. Third-party components are licensed separately from iKawn's SDK.
 
 | Package | Upstream license |
 | --- | --- |

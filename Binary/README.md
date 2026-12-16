@@ -1,6 +1,10 @@
 # iKawn Mirror for iOS
 
-Evaluation kit for iPhone and iPad running iOS 16 or later. The SDK is proprietary. Use requires a written partner or enterprise agreement with iKawn. The example uses Standard at 720p. It draws from the existing iKawn Platform credit balance of the server key owner. Queueing, pricing and recording preferences follow the existing API.
+Anyone can install MirrorSDK and integrate it into personal, commercial or client apps under the [iKawn Terms of Use](https://ikawn.com/terms-and-conditions/). No separate SDK agreement, invitation or paid plan is required to install it.
+
+The sample starts in preview mode. Live try-ons use your backend’s Platform API key and existing credits. Standard API pricing, limits and recording preferences apply. The sample uses Standard at 720p.
+
+For iPhone and iPad running iOS 16 or later. See the [SDK licence](LICENSE).
 
 ## Connect your backend
 
@@ -35,6 +39,6 @@ WindowGroup {
 
 ## Embed in your own app
 
-Add Binary as a local Swift package and link MirrorSDK. Set NSCameraUsageDescription. Use MirrorClient(sessionProvider:referenceImage:) with the backend callback above and an async image callback mapping each garment UUID to catalogue JPEG bytes (up to 3,000,000 bytes). Follow the sample for the native video view and lifecycle. Switch garments on the same client. Stop on background or dismissal and retain the client until shutdown completes. If ending needs reconciliation, call stop again. Check lastReceipt after end and reconcile provisional values against Platform usage. Shopping signals are disabled on this path.
+For a local installation, add `Binary` as a local Swift package and link `MirrorSDK`. Set NSCameraUsageDescription. Use MirrorClient(sessionProvider:referenceImage:) with the backend callback above and an async image callback mapping each garment UUID to catalogue JPEG bytes (up to 3,000,000 bytes). Follow the sample for the native video view and lifecycle. Switch garments on the same client. Stop on background or dismissal and retain the client until shutdown completes. If ending needs reconciliation, call stop again. Check lastReceipt after end and reconcile provisional values against Platform usage. Shopping signals are disabled on this path.
 
-The sample and framework are for evaluation. Verify the physical camera, movement, switching, backgrounding and reconnection on your target devices before rollout.
+Before rollout, test camera input, motion, garment changes, backgrounding and reconnection on your target devices.
