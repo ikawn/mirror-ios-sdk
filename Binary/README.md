@@ -1,6 +1,6 @@
 # iKawn Mirror for iOS
 
-Private evaluation kit for iPhone and iPad, iOS 16+. Use under your iKawn agreement. The example uses Standard at 720p. It draws from the existing iKawn Platform credit balance of the server key owner. Queueing, pricing and recording preferences follow the existing API.
+Evaluation kit for iPhone and iPad running iOS 16 or later. The SDK is proprietary. Use requires a written partner or enterprise agreement with iKawn. The example uses Standard at 720p. It draws from the existing iKawn Platform credit balance of the server key owner. Queueing, pricing and recording preferences follow the existing API.
 
 ## Connect your backend
 

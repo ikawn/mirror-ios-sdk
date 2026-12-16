@@ -1,14 +1,24 @@
 # iKawn Mirror for iOS
 
-Private evaluation kit for iPhone and iPad, iOS 16+. Use under your iKawn agreement. The example uses Standard at 720p. It draws from the existing iKawn Platform credit balance of the server key owner. Queueing, pricing and recording preferences follow the existing API.
+Evaluation kit for iPhone and iPad running iOS 16 or later. The SDK is proprietary. Use requires a written partner or enterprise agreement with iKawn. The example uses Standard at 720p. It draws from the existing iKawn Platform credit balance of the server key owner. Queueing, pricing and recording preferences follow the existing API.
 
 ## Start here
 
-This private preview includes the compiled Swift framework, an Xcode sample and [third-party notices](Binary/THIRD_PARTY.md). The [partner licence](LICENSE) applies. Keep the repository and binaries private.
+This preview includes the compiled Swift framework, an Xcode sample and [third-party notices](Binary/THIRD_PARTY.md). See the [partner licence](LICENSE) for usage and redistribution restrictions.
 
-1. Sign in to GitHub with the account that accepted the repository invitation.
-2. To try the sample, clone this repository and open `Example/MirrorWardrobe.xcodeproj`. It starts in preview mode. Connect your backend below to run live sessions.
-3. To add the SDK directly to your own iOS app, choose **File > Add Package Dependencies** in Xcode, enter `https://github.com/ikawn/mirror-ios-sdk.git`, select exact version `0.1.0-evaluation.1` and link `MirrorSDK`. Use either the remote package or the local package in `Binary` in any one project.
+### Try the sample
+
+```sh
+git clone https://github.com/ikawn/mirror-ios-sdk.git
+cd mirror-ios-sdk
+open Example/MirrorWardrobe.xcodeproj
+```
+
+The sample starts in preview mode. Connect your backend as described below to run live sessions.
+
+### Add MirrorSDK to an existing iOS app
+
+In Xcode, choose **File > Add Package Dependencies**. Enter `https://github.com/ikawn/mirror-ios-sdk.git`, select exact version `0.1.0-evaluation.1` and link `MirrorSDK`. Use either the remote package or the local package in `Binary` in any one project.
 
 The device and Simulator builds target iOS 16 and later. There is no native macOS target. The live Simulator test used a simulated camera feed. Check startup time, playback continuity and recovery with your actual camera and display before any client demonstration.
 
