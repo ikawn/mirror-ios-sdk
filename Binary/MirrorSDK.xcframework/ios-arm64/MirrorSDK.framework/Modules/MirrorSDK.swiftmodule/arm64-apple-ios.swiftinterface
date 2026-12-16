@@ -1,0 +1,184 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+// swift-module-flags: -target arm64-apple-ios16.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -module-name MirrorSDK -package-name ios
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+import AVFoundation
+import CoreMedia
+import Foundation
+import Foundation/*.Bundle*/
+import Foundation/*.ProcessInfo*/
+import Foundation/*.URL*/
+import Speech
+import Swift
+import SwiftUI
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class MirrorClient {
+  @_Concurrency.MainActor final public var state: MirrorSDK.MirrorState {
+    get
+  }
+  @_Concurrency.MainActor final public var onState: ((MirrorSDK.MirrorState) -> Swift.Void)?
+  @_Concurrency.MainActor final public var videoView: UIKit.UIView {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor final public var lastReceipt: MirrorSDK.MirrorReceipt? {
+    get
+  }
+  #endif
+  @_Concurrency.MainActor convenience public init(sessionProvider: @escaping MirrorSDK.MirrorSessionProvider, referenceImage: @escaping MirrorSDK.MirrorImageProvider)
+  @_Concurrency.MainActor final public func start(configuration: MirrorSDK.MirrorConfiguration = .init(), catalogueItem: Foundation.UUID) throws
+  @_Concurrency.MainActor final public func changeGarment(to catalogueItem: Foundation.UUID) async throws
+  @_Concurrency.MainActor final public func stop() async
+  @_Concurrency.MainActor final public func orient(_ orientation: MirrorSDK.MirrorOrientation)
+  @_Concurrency.MainActor final public func setSignalsConsent(granted: Swift.Bool)
+  @_Concurrency.MainActor final public func record(_ intent: MirrorSDK.MirrorIntent, catalogueItem: Foundation.UUID)
+  @objc deinit
+}
+@_Concurrency.MainActor @preconcurrency public struct MirrorCameraPreview : SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public init(orientation: MirrorSDK.MirrorOrientation = .portrait)
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s9MirrorSDK0A13CameraPreviewV4bodyQrvp", 0) __
+}
+@_Concurrency.MainActor public struct MirrorVideo : SwiftUICore.View {
+  @_Concurrency.MainActor public init(client: MirrorSDK.MirrorClient)
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s9MirrorSDK0A5VideoV4bodyQrvp", 0) __
+}
+public enum MirrorIntegration {
+  public static var hasNativeRoute: Swift.Bool {
+    get
+  }
+}
+public struct MirrorAppCredential : Swift.Sendable, Swift.CustomStringConvertible, Swift.CustomDebugStringConvertible {
+  public init(value: Swift.String, expiresAt: Foundation.Date)
+  public var description: Swift.String {
+    get
+  }
+  public var debugDescription: Swift.String {
+    get
+  }
+}
+public enum MirrorIntent : Swift.String, Swift.Sendable {
+  case productViewed
+  case productSaved
+  case addedToCart
+  case checkoutStarted
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum MirrorVoiceCommand : Swift.Equatable, Swift.Sendable {
+  public enum Action : Swift.String, Swift.Encodable, Swift.Sendable {
+    case start, stop, restart, style
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  case start
+  case stop
+  case restart
+  case style(Swift.String)
+  public var action: MirrorSDK.MirrorVoiceCommand.Action {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(transcript: Swift.String)
+  #endif
+  public static func == (a: MirrorSDK.MirrorVoiceCommand, b: MirrorSDK.MirrorVoiceCommand) -> Swift.Bool
+}
+public enum MirrorModel : Swift.String, Swift.Codable, Swift.Sendable {
+  case standard, pro
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum MirrorResolution : Swift.String, Swift.Codable, Swift.Sendable {
+  case hd, fullHD
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum MirrorOrientation : Swift.String, Swift.Codable, Swift.Sendable {
+  case portrait, portraitUpsideDown, landscapeLeft, landscapeRight
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct MirrorConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
+  public let model: MirrorSDK.MirrorModel
+  public let resolution: MirrorSDK.MirrorResolution
+  public init(model: MirrorSDK.MirrorModel = .pro, resolution: MirrorSDK.MirrorResolution = .hd)
+  public static func == (a: MirrorSDK.MirrorConfiguration, b: MirrorSDK.MirrorConfiguration) -> Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum MirrorState : Swift.Equatable, Swift.Sendable {
+  case idle, preparing, queued(Swift.Int?), connecting, live, ending, ended, failed(MirrorSDK.MirrorError)
+  public static func == (a: MirrorSDK.MirrorState, b: MirrorSDK.MirrorState) -> Swift.Bool
+}
+public enum MirrorError : Swift.Error, Swift.Equatable, Swift.Sendable {
+  case invalidGarment, cameraDenied, cameraUnavailable, busy, noGrant, invalidGrant, unsupportedConfiguration, disconnected, deadline, cleanupUnconfirmed, transportUnavailable, accessDenied, temporarilyUnavailable, network, unexpected
+  public var message: Swift.String {
+    get
+  }
+  public static func == (a: MirrorSDK.MirrorError, b: MirrorSDK.MirrorError) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public typealias MirrorSessionProvider = @_Concurrency.MainActor (Foundation.UUID, MirrorSDK.MirrorConfiguration) async throws -> Foundation.Data
+public typealias MirrorImageProvider = @_Concurrency.MainActor (Foundation.UUID) async throws -> Foundation.Data
+public struct MirrorReceipt : Swift.Sendable {
+  public let sessionID: Foundation.UUID
+  public let status: Swift.String
+  public let usageSeconds: Foundation.Decimal?
+  public let chargedCredits: Foundation.Decimal?
+  public let provisional: Swift.Bool
+}
+extension MirrorSDK.MirrorClient : Swift.Sendable {}
+extension MirrorSDK.MirrorCameraPreview : Swift.Sendable {}
+extension MirrorSDK.MirrorVideo : Swift.Sendable {}
+extension MirrorSDK.MirrorOrientation : Swift.Equatable {}
+extension MirrorSDK.MirrorOrientation : Swift.Hashable {}
+extension MirrorSDK.MirrorOrientation : Swift.RawRepresentable {}
+extension MirrorSDK.MirrorIntent : Swift.Equatable {}
+extension MirrorSDK.MirrorIntent : Swift.Hashable {}
+extension MirrorSDK.MirrorIntent : Swift.RawRepresentable {}
+extension MirrorSDK.MirrorVoiceCommand.Action : Swift.Equatable {}
+extension MirrorSDK.MirrorVoiceCommand.Action : Swift.Hashable {}
+extension MirrorSDK.MirrorVoiceCommand.Action : Swift.RawRepresentable {}
+extension MirrorSDK.MirrorModel : Swift.Equatable {}
+extension MirrorSDK.MirrorModel : Swift.Hashable {}
+extension MirrorSDK.MirrorModel : Swift.RawRepresentable {}
+extension MirrorSDK.MirrorResolution : Swift.Equatable {}
+extension MirrorSDK.MirrorResolution : Swift.Hashable {}
+extension MirrorSDK.MirrorResolution : Swift.RawRepresentable {}
+extension MirrorSDK.MirrorError : Swift.Hashable {}
