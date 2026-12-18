@@ -20,7 +20,7 @@ The sample starts in preview mode. Connect your backend as described below to ru
 
 ### Add MirrorSDK to an existing iOS app
 
-In Xcode, choose **File > Add Package Dependencies**. Enter `https://github.com/ikawn/mirror-ios-sdk.git`, select exact version `0.2.0` and link `MirrorSDK`. Use either the remote package or the local package in `Binary` in any one project.
+In Xcode, choose **File > Add Package Dependencies**. Enter `https://github.com/ikawn/mirror-ios-sdk.git`, select exact version `1.0.0` and link `MirrorSDK`. Use either the remote package or the local package in `Binary` in any one project.
 
 The device and Simulator builds target iOS 16 and later. There is no native macOS target. The live Simulator test used a simulated camera feed. Check startup time, playback continuity and recovery with your actual camera and display before any client demonstration.
 
@@ -76,6 +76,6 @@ client.record(.checkoutStarted, catalogueItem: itemID)
 
 Platform must enable signals for the integration. The SDK obtains a separate short-lived credential during session registration. Consented sessions automatically report try-on requests, first frames, garment requests and applications, and session completion or failure. The host app supplies the four shopping actions. A checkout start does not establish a purchase.
 
-Events attach to the most recent Start on this client. They can include actions after Stop for up to 15 minutes from session creation. Events before Start or without a grant are dropped. Delivery is best effort, in memory only, independent of video, usage and billing. No images, prompts, bundle names or shopper identifiers are included in the signal body.
+Events attach to the most recent Start on this client. They can include actions after Stop for up to 15 minutes from session creation. Events before Start or without a grant are dropped. Delivery is best effort, in memory only, independent of video, usage and billing. The SDK includes a random device UUID scoped to this client. It stays in memory and resets on withdrawal. Platform stores an account-specific digest. No images, prompts, bundle names, contact details, hardware IDs or advertising IDs are included in the signal body. The SDK obtains the app bundle ID automatically for deployment attribution. Platform treats app and platform labels as unverified.
 
 On withdrawal call `client.setSignalsConsent(granted: false)` immediately. This cancels queued sends and requests deletion for recently used, unexpired session grants on this client. Network delivery is best effort. Start a fresh session after renewed consent. Discard the client when switching shoppers. Account reports aggregate 30 days of activity and omit groups with fewer than five distinct sessions.
